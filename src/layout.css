@@ -1,0 +1,643 @@
+/* World pixels stay square. Only the surrounding scenery is cropped. */
+#viewport {
+  position: fixed;
+  inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: -40px;
+  background: var(--landscape) center/cover;
+  filter: blur(19px) brightness(0.69) saturate(0.92);
+}
+#arena {
+  inset: 0 calc(-1 * var(--edge));
+  background: var(--landscape) center/cover;
+  overflow: hidden;
+  pointer-events: none;
+  box-shadow: 0 0 46px #24160555;
+}
+#nodes {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 1440px;
+  height: 864px;
+  background: var(--landscape) center/1440px auto no-repeat;
+}
+#island::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--landscape) center/1440px auto no-repeat;
+}
+.stop {
+  left: var(--mx);
+  top: var(--my);
+}
+#nodes::before,
+#nodes::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--edge);
+  background: var(--landscape) left center/1440px auto no-repeat;
+  transform: scaleX(-1);
+}
+#nodes::before {
+  right: 100%;
+}
+#nodes::after {
+  left: 100%;
+  background-position: right center;
+}
+#countdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 0;
+  color: #fff8ae;
+  background: #613319;
+  border: 3px solid #ffcd58;
+  padding: 4px 21px;
+  border-radius: 30px;
+  font-size: 22px;
+  font-weight: 900;
+}
+#hint {
+  max-width: 95%;
+  white-space: normal;
+  text-align: center;
+}
+#game:not(.stacked) nav {
+  right: calc(39px - var(--edge) * 0.62);
+}
+#game:not(.stacked) #stars {
+  right: calc(224px - var(--edge) * 0.62);
+}
+#game:not(.stacked) #logo {
+  left: calc(33px - var(--edge) * 0.62);
+}
+.compact:not(.home) #logo {
+  width: 322px;
+  top: 5px;
+}
+.compact:not(.home) nav {
+  top: 17px;
+}
+.compact #wave {
+  top: 13px;
+}
+.compact #tools {
+  bottom: 15px;
+}
+.compact #tools .tool {
+  height: 65px;
+}
+.compact #tools .tool img {
+  width: 48px;
+  top: -14px;
+}
+.compact aside {
+  top: calc(50% - 297px);
+}
+.compact #skill,
+.compact #start {
+  bottom: 15px;
+}
+.compact #change,
+.compact #back {
+  bottom: 20px;
+}
+.compact #trip {
+  bottom: 23px;
+}
+.compact #hint {
+  top: 78px;
+}
+
+/* Tablets and narrower windows. Enlarge the lawn into the former sidebar,
+   and put the wallet and cards together underneath it. */
+.stacked {
+  --field-mid: calc(38% + 70px);
+  --cards-top: calc(var(--field-mid) + 365px);
+}
+.stacked #arena {
+  inset: auto 0 auto 0;
+  top: var(--field-mid);
+  transform: translateY(-50%);
+  height: 1036.8px;
+  background-size: cover;
+}
+.stacked #field {
+  width: 1728px;
+  height: 1036.8px;
+  left: 40%;
+}
+.stacked #logo {
+  top: calc((var(--field-mid) - 472px) / 2);
+  width: 365px;
+}
+.stacked nav {
+  top: calc((var(--field-mid) - 428px) / 2);
+}
+.stacked #wave {
+  top: calc((var(--field-mid) - 437px) / 2);
+}
+.stacked #hint {
+  top: calc(var(--field-mid) - 417px);
+}
+.stacked aside {
+  top: var(--cards-top);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: max-content;
+  padding: 11px 16px 14px;
+}
+.stacked #cards {
+  display: flex;
+  gap: 12px;
+}
+.stacked .card {
+  width: 210px;
+  height: 113px;
+}
+.stacked .card > img {
+  width: 99px;
+  height: 100px;
+}
+.stacked .card > div {
+  font-size: 22px;
+  width: 95px;
+}
+.stacked .card small {
+  font-size: 25px;
+}
+.stacked #money {
+  margin: 0;
+  position: relative;
+  width: 194px;
+}
+.stacked #money img {
+  top: -4px;
+  left: 0;
+}
+.stacked .selected {
+  translate: 0 -5px;
+}
+.stacked :is(#change, #back, #start, #skill, #tools) {
+  bottom: calc((100% - var(--cards-top) - 216px) / 2);
+}
+.stacked #nodes {
+  top: 46%;
+  box-shadow: 0 6px 24px #052e3366;
+}
+.stacked #island::before {
+  display: none;
+}
+.stacked.home #logo {
+  top: 4%;
+  width: 500px;
+}
+.stacked.home nav {
+  top: 7%;
+}
+.stacked #stars {
+  top: calc(7% + 8px);
+}
+.stacked #trip {
+  bottom: 7%;
+  transform: scale(1.12);
+}
+.stacked.home #hint {
+  top: 17%;
+}
+
+/* Portrait phones. All tap controls stay upright. */
+.tall {
+  --field-mid: calc(41% + 78px);
+  --cards-top: calc(var(--field-mid) + 370px);
+}
+.tall #logo,
+.tall.home #logo {
+  top: 4%;
+  left: 42px;
+  width: 685px;
+}
+.tall nav,
+.tall.home nav {
+  top: calc(4% + 50px);
+  right: 50px;
+  transform: scale(1.78);
+  transform-origin: top right;
+}
+.tall #stars {
+  top: calc(4% + 67px);
+  right: 400px;
+  transform: scale(1.53);
+  transform-origin: top right;
+}
+.tall #wave {
+  top: calc(var(--field-mid) - 557px);
+  width: 650px;
+  left: 395px;
+  transform: scale(1.55);
+  transform-origin: top;
+}
+.tall #hint,
+.tall.home #hint {
+  top: calc(var(--field-mid) - 420px);
+  font-size: 38px;
+  width: max-content;
+}
+.tall aside {
+  padding: 23px 19px;
+  gap: 17px;
+  border-width: 8px;
+  border-radius: 44px;
+}
+.tall #cards {
+  gap: 16px;
+}
+.tall .card {
+  width: 215px;
+  height: 285px;
+  flex-direction: column;
+  border-radius: 23px;
+  padding: 7px 3px 16px;
+  border-width: 5px;
+}
+.tall .card > img {
+  position: static;
+  width: 185px;
+  height: 151px;
+}
+.tall .card > div {
+  width: auto;
+  font-size: 34px;
+  line-height: 1.3;
+}
+.tall .card small {
+  font-size: 40px;
+}
+.tall .card small img {
+  width: 42px;
+  height: 42px;
+}
+.tall #money {
+  width: 184px;
+  height: 239px;
+  border-radius: 32px;
+  align-items: end;
+  padding-bottom: 24px;
+}
+.tall #money img {
+  width: 132px;
+  left: 22px;
+  top: 14px;
+}
+.tall #money strong {
+  padding: 0;
+  font-size: 48px;
+}
+.tall :is(#tools, #skill, #start) {
+  top: calc(var(--cards-top) + 405px);
+  bottom: auto;
+}
+.tall #tools {
+  transform: scale(1.7);
+  transform-origin: top left;
+}
+.tall #skill {
+  transform: scale(1.57);
+  transform-origin: top right;
+}
+.tall #start {
+  transform: scale(1.65);
+  transform-origin: top;
+  left: 530px;
+}
+.tall :is(#change, #back) {
+  top: calc(var(--cards-top) + 562px);
+  bottom: auto;
+  transform: scale(1.55);
+  transform-origin: top;
+  margin: 0;
+}
+.tall #back {
+  left: 95px;
+}
+.tall #change {
+  left: auto;
+  right: 169px;
+}
+.tall #nodes {
+  top: 39%;
+}
+.tall .stop {
+  width: 111px;
+  height: 106px;
+  font-size: 43px;
+  gap: 4px;
+}
+.tall .stop svg {
+  width: 45px;
+}
+.tall .stop.active {
+  font-size: 58px;
+  width: 124px;
+  height: 117px;
+}
+.tall .stop.active::before {
+  left: 45px;
+  top: -100px;
+  width: 93px;
+  height: 99px;
+}
+.tall .stop small img {
+  height: 40px;
+}
+.tall #trip {
+  transform: none;
+  left: 68px;
+  width: 1304px;
+  height: 494px;
+  bottom: auto;
+  top: calc(39% + 490px);
+  padding: 55px 31px 30px 328px;
+  align-items: start;
+  gap: 28px;
+  border-radius: 60px;
+  border-width: 8px;
+}
+.tall #destination b {
+  font-size: 52px;
+  margin-bottom: 19px;
+}
+.tall #destination span {
+  font-size: 36px;
+  max-width: 560px;
+}
+.tall #host {
+  left: -32px;
+  bottom: 55px;
+}
+.tall #host img {
+  width: 356px;
+  height: 422px;
+}
+.tall #prize {
+  font-size: 36px;
+  display: grid;
+  justify-items: center;
+  min-width: 305px;
+  gap: 0;
+  text-align: center;
+}
+.tall #prize img {
+  width: 114px;
+  height: 114px;
+}
+.tall #prize small {
+  font-size: 29px;
+}
+.tall #enter {
+  position: absolute;
+  bottom: 54px;
+  left: 363px;
+  width: 780px;
+  height: 130px;
+  font-size: 59px;
+  border-radius: 65px;
+}
+.tall #dialog {
+  max-width: 1190px;
+  width: 1120px;
+  transform: scale(1.18);
+}
+.tall .heading {
+  font-size: 56px;
+}
+.tall #dialog .sheet p,
+.tall #dialog #detail {
+  font-size: 32px;
+}
+.tall #dialog .tiles {
+  grid-template-columns: repeat(4, 225px);
+}
+.tall .tile {
+  font-size: 32px;
+}
+.tall .tile small {
+  font-size: 26px;
+}
+.tall .tile img {
+  width: 173px;
+  height: 140px;
+}
+.tall .sheet .bevel,
+.tall #dialog .sheet .big {
+  font-size: 36px;
+  min-height: 95px;
+  padding-inline: 46px;
+}
+.tall .close {
+  width: 98px;
+  height: 98px;
+  font-size: 58px;
+}
+.tall .choice {
+  width: 315px;
+  font-size: 28px;
+}
+.tall .choice b {
+  font-size: 34px;
+}
+/* Layer a portrait illustration behind the playing field and action rows. */
+.stacked::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--lake) center/cover;
+}
+.stacked:not(.home)::before {
+  filter: brightness(0.9);
+}
+.stacked #arena {
+  height: 780px;
+  background-size: 1728px auto;
+  background-position: center;
+  box-shadow:
+    0 0 0 6px #ffcd64,
+    0 0 0 12px #592d11,
+    0 18px 20px #2712058a;
+}
+.stacked #nodes {
+  box-shadow:
+    0 0 0 5px #ffe5a2,
+    0 0 0 12px #502608,
+    0 15px 18px #321a1177;
+}
+.stacked #hint {
+  top: calc(var(--field-mid) - 378px);
+}
+.stacked.home #hint {
+  top: 14%;
+}
+.tablet #logo,
+.tablet.home #logo {
+  left: 47px;
+  top: 3%;
+  width: 545px;
+}
+.tablet nav,
+.tablet.home nav {
+  top: calc(3% + 36px);
+  transform: scale(1.42);
+  transform-origin: top right;
+}
+.tablet #stars {
+  top: calc(3% + 47px);
+  right: 306px;
+  transform-origin: top right;
+  transform: scale(1.3);
+}
+.tablet:not(.home) #logo {
+  width: 460px;
+  top: 12px;
+}
+.tablet #wave {
+  top: calc(var(--field-mid) - 480px);
+  transform: scale(1.14);
+}
+.tablet #nodes {
+  top: 45%;
+}
+.tablet #cards .card {
+  height: 194px;
+  flex-direction: column;
+  padding: 6px 0 10px;
+}
+.tablet #cards .card > img {
+  position: static;
+  width: 123px;
+  height: 109px;
+}
+.tablet #cards .card > div {
+  width: 100%;
+  font-size: 25px;
+}
+.tablet #money {
+  height: 86px;
+}
+.tablet #money img {
+  top: 6px;
+}
+.tablet :is(#change, #back, #start, #skill, #tools) {
+  bottom: calc((100% - var(--cards-top) - 320px) / 2);
+}
+.tablet #start {
+  transform: scale(1.2);
+}
+.tablet #skill {
+  transform-origin: right;
+  transform: scale(1.25);
+}
+.tablet #tools {
+  transform-origin: left;
+  transform: scale(1.18);
+}
+.tablet #back {
+  left: 298px;
+}
+.tablet #change {
+  left: 904px;
+}
+.tablet #trip {
+  bottom: 8%;
+}
+.tall #arena {
+  height: 795px;
+}
+.tall #wave {
+  top: calc(var(--field-mid) - 565px);
+}
+.tall .stop.active::before {
+  top: -85px;
+}
+.tall #hint {
+  top: calc(var(--field-mid) - 400px);
+}
+.tall.home #hint {
+  top: 15%;
+}
+.phone #nodes {
+  aspect-ratio: 941/1672;
+  height: auto;
+  top: 50%;
+  background: var(--route) center / contain no-repeat;
+  box-shadow: none;
+}
+.phone #nodes::before,
+.phone #nodes::after {
+  display: none;
+}
+.phone #nodes {
+  mask-image: linear-gradient(transparent, #000 6%, #000 82%, transparent);
+}
+.phone #nodes .stop {
+  left: var(--px);
+  top: var(--py);
+  width: 162px;
+  height: 150px;
+  gap: 9px;
+  font-size: 56px;
+  border-width: 7px;
+}
+.phone #nodes .stop.active {
+  width: 184px;
+  height: 174px;
+  font-size: 72px;
+}
+.phone .stop.active:last-child::before {
+  display: none;
+}
+.phone.home #logo {
+  top: 3%;
+  width: 640px;
+}
+.phone.home nav {
+  top: calc(3% + 40px);
+}
+.phone.home #stars {
+  top: calc(3% + 57px);
+}
+.phone #trip {
+  top: calc(50% + 535px);
+  height: 484px;
+}
+.phone:not(.home) {
+  --field-mid: 42%;
+  --cards-top: calc(var(--field-mid) + 442px);
+}
+.phone #wave {
+  top: max(319px, calc(var(--field-mid) - 650px));
+}
+.phone :is(#tools, #skill, #start) {
+  top: calc(var(--cards-top) + 435px);
+}
+.phone :is(#change, #back) {
+  top: calc(var(--cards-top) + 610px);
+}
+.phone #hint {
+  top: calc(var(--field-mid) - 507px);
+}
+.phone.home #hint {
+  top: 14%;
+}

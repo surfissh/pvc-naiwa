@@ -1,0 +1,17 @@
+{
+  "name": "naiwa-defense",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build && node tools/offline.mjs",
+    "preview": "vp preview",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6",
+    "vite-plus": "^1.11.1"
+  }
+}

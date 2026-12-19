@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
+    />
+    <title>奶蛙大作战 · 池塘保卫战</title>
+    <link rel="icon" href="./art/ball.webp" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="viewport">
+      <main id="game" class="home" aria-label="奶蛙大作战">
+        <section id="island" aria-label="关卡地图">
+          <div id="stars"></div>
+          <div id="nodes"></div>
+          <div id="trip">
+            <button id="host" aria-label="戳一戳奶蛙"><img src="./art/idle.webp" alt="" /></button>
+            <div id="destination"></div>
+            <div id="prize"></div>
+            <button id="enter" class="big"><i></i>进入关卡</button>
+          </div>
+        </section>
+        <img id="logo" alt="奶蛙大作战" src="./art/title.webp" />
+        <section id="wave">
+          <div id="waveTitle"></div>
+          <div id="countdown" hidden></div>
+          <div class="track"><i></i><s></s></div>
+          <img src="./art/flag.webp" alt="" />
+        </section>
+        <nav>
+          <button id="mapBook" class="round" aria-label="奶蛙图鉴">
+            <img src="./art/book.webp" alt="" />
+          </button>
+          <button id="speed" class="round" title="切换速度" aria-label="切换速度">1×</button>
+          <button id="sound" class="round" title="音效" aria-label="音效">
+            <svg viewBox="0 0 40 40">
+              <path d="M5 15H11L21 7V33L11 25H5Z" />
+              <g fill="none" id="waves"><path d="M27 14Q33 20 27 26M32 9Q43 20 32 31" /></g>
+              <path id="mute" d="M27 15L37 25M27 25L37 15" />
+            </svg>
+          </button>
+          <button id="pause" class="round" title="暂停" aria-label="暂停">
+            <svg viewBox="0 0 40 40">
+              <rect x="9" y="8" width="7" height="24" rx="2" />
+              <rect x="24" y="8" width="7" height="24" rx="2" />
+            </svg>
+          </button>
+        </nav>
+        <div id="arena">
+          <canvas
+            id="field"
+            width="2160"
+            height="1296"
+            aria-label="五行八列的草地，选择奶蛙卡后点击草地布阵"
+          ></canvas>
+        </div>
+        <aside>
+          <div id="money"><img src="./art/ball.webp" alt="奶蛙球" /><strong>200</strong></div>
+          <div id="cards"></div>
+        </aside>
+        <div id="tools">
+          <button id="spade" class="tool" title="铲除奶蛙">
+            <img src="./art/spade.webp" alt="" />铲子
+          </button>
+          <button id="book" class="tool" title="玩法与角色图鉴">
+            <img src="./art/book.webp" alt="" />图鉴
+          </button>
+        </div>
+        <button id="start" class="big"><i></i><span>开始战斗</span></button>
+        <button class="bevel" id="change">换阵容</button>
+        <button class="bevel" id="back">返回地图</button>
+        <button id="skill" title="收球和击退绿蛙积攒笑气，充满后点击释放">
+          <img src="./art/bolt.webp" alt="" /><b>全场爆笑</b>
+          <div class="track"><i></i></div>
+          <span>0 / 100</span>
+        </button>
+        <div id="hint" role="status"></div>
+        <div id="overlay" hidden>
+          <section id="dialog" role="dialog" aria-modal="true"></section>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
