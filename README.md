@@ -1,6 +1,8 @@
 # 奶蛙大作战
 
-[打开单文件离线版](release/奶蛙大作战.html)。用浏览器打开即可玩，支持鼠标和触屏。画面等比缩放。平板和窄屏下卡组会移到草地下方，长屏手机使用纵向地图。切换横竖屏时保留本局状态。
+[在线游玩](https://surfissh.github.io/pvc-naiwa/) · [构建单文件离线版](#开发和打包)
+
+支持鼠标和触屏。画面等比缩放。平板和窄屏下卡组会移到草地下方，长屏手机使用纵向地图。切换横竖屏时保留本局状态。
 
 ## 第一局
 
@@ -39,6 +41,8 @@ npm run build
 ```
 
 构建生成可静态部署的 dist 目录和可直接打开的 release/奶蛙大作战.html。游戏没有后端，图像、音效和游戏逻辑均在浏览器本地加载或生成。
+
+每次推送到 `main`，GitHub Actions 都会运行测试和构建，成功后将 `dist` 发布到 GitHub Pages。也可以在 [Actions](https://github.com/surfissh/pvc-naiwa/actions/workflows/pages.yml) 页面手动运行部署。
 
 用 `node tools/smoke.mjs` 在断网浏览器上下文检查离线成品。默认使用系统 Edge，也可以设置 CHANNEL 选择已安装的 Playwright 浏览器通道。测试截图写入 .local。运行 `node tools/layout-check.mjs` 检查 20 种窗口尺寸下的控件边界、战场比例和触控位置。
 
