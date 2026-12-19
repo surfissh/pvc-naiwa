@@ -1,7 +1,9 @@
 import { defenders, invaders } from "./game.js";
 
 const art = {};
-export const imagePath = (k) => window.embeddedArt?.[k] ?? "./art/" + k + ".webp";
+// CSS variables can be consumed by stylesheets in a different directory.
+export const imagePath = (k) =>
+  window.embeddedArt?.[k] ?? new URL("./art/" + k + ".webp", document.baseURI).href;
 export function loadArt() {
   return Promise.all(
     [

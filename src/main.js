@@ -98,7 +98,8 @@ function showMap(index = Math.min(cleared(), levels.length - 1)) {
     (l.award ? defenders[l.award].name : "无尽模式") +
     "</div>";
 }
-function enter() {
+async function enter() {
+  await artReady;
   if (!home || modal || !view) return;
   keys = [...levels[stage].deck];
   if (available().length > 5) choose();
